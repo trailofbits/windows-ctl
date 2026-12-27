@@ -98,7 +98,7 @@ fn fetch(args: FetchArgs) -> Result<()> {
         .write(true)
         .create_new(true)
         .open(&args.output)
-        .with_context(|| format!("refusing to write to an extant file: {:?}", &args.output))?;
+        .with_context(|| format!("refusing to write to an extant file: {:?}", args.output))?;
 
     let purposes: HashSet<_> = args
         .purposes
@@ -133,7 +133,7 @@ fn fetch(args: FetchArgs) -> Result<()> {
         if !resp.status().is_success() {
             return Err(anyhow!(
                 "cert retrieval failed: {} returned {}",
-                &url,
+                url,
                 resp.status().as_u16()
             ));
         }
